@@ -1,85 +1,133 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>جزیره اسرار کسرها</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap');
-:root{--navy:#20345b;--blue:#4779b8;--gold:#f3c969;--cream:#fffaf0;--mint:#dff3e8;--ink:#24324a}
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap');
 *{box-sizing:border-box}
-body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:linear-gradient(160deg,#d9efff,#fff7df 55%,#e6f5e9);color:var(--ink);min-height:100vh}
-main{width:min(920px,94%);margin:24px auto 50px}
-.panel{background:rgba(255,255,255,.94);border:1px solid #dce5ef;border-radius:26px;padding:clamp(20px,5vw,42px);box-shadow:0 12px 35px #31496a18;margin-bottom:20px}
-.hero{text-align:center;position:relative;overflow:hidden}
-.island{font-size:64px;margin:0 0 8px}
-h1{font-size:clamp(30px,6vw,48px);color:var(--navy);margin:8px 0}
-.subtitle{font-size:clamp(18px,3vw,23px);color:#52759d;margin:8px 0 24px}
-.credit{font-weight:700;line-height:2;color:#435875}
-.goal{background:#f4f8ff;border-radius:18px;padding:18px;text-align:right;line-height:2;margin:22px 0}
-button{font-family:inherit;border:0;border-radius:14px;padding:13px 24px;background:var(--blue);color:white;font-size:17px;font-weight:700;cursor:pointer}
-button:active{transform:scale(.98)}
-button.secondary{background:#e8eef8;color:var(--navy)}
-h2{color:var(--navy);margin-top:0}
-.pizza{font-size:88px;text-align:center;margin:10px}
-.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
-.answers button{background:#edf4ff;color:#20345b;border:2px solid #c8d9ef}
-.answers button:hover{background:#dceaff}
-.feedback{min-height:52px;padding:12px;border-radius:14px;background:#f7f8fb;line-height:1.9}
-.progress{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#59708d;font-weight:700}
-.hidden{display:none}
-@media(max-width:520px){.answers{grid-template-columns:1fr}.panel{border-radius:20px}}
+body{margin:0;background:linear-gradient(160deg,#e9f7f5,#fff7e8);font-family:Vazirmatn,Tahoma,sans-serif;color:#17384b;padding:16px}
+.wrap{max-width:760px;margin:auto}
+header{background:linear-gradient(135deg,#17617b,#258da1);color:white;border-radius:26px;padding:24px 18px;text-align:center;margin-bottom:18px}
+h1{font-size:clamp(25px,5vw,36px);margin:0 0 8px}
+header p{margin:5px 0}
+.card{background:#fff;border:1px solid #dce9e8;border-radius:28px;padding:clamp(18px,4vw,32px);box-shadow:0 8px 28px #17485b12}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#637984;font-weight:700}
+.progress{height:12px;background:#e8f0f0;border-radius:20px;overflow:hidden;margin:22px 0}
+#bar{height:100%;width:0;background:#28a18e;transition:width .25s}
+.meta{display:flex;justify-content:space-between;color:#71838b;font-size:14px}
+#question{font-size:clamp(21px,4vw,29px);line-height:1.9;margin:22px 0;text-align:center;font-weight:800}
+.options{display:grid;gap:12px}
+.option{border:2px solid #dce9e8;background:#f7fbfb;border-radius:18px;padding:17px 12px;font:700 20px Vazirmatn,Tahoma;cursor:pointer;color:#203b49;min-height:68px}
+.option:active{transform:scale(.99)}
+.option.correct{border-color:#28a18e;background:#e8f8f2}
+.option.wrong{border-color:#d97869;background:#fff0ed}
+#feedback{min-height:48px;line-height:1.8;margin:14px 0;font-weight:700;text-align:center}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+button.control{flex:1;min-width:145px;border:0;border-radius:18px;padding:17px;font:800 18px Vazirmatn,Tahoma;cursor:pointer;background:#2b9d8d;color:white}
+button.secondary{background:#edf4f8;color:#23475b}
+button:disabled{opacity:.45;cursor:not-allowed}
+footer{text-align:center;color:#82939a;margin:22px 0 8px;line-height:2;font-size:14px}
+.frac{display:inline-flex;vertical-align:middle;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;font-size:.92em;margin:0 .12em;min-width:1.15em}
+.frac .num{padding:0 .18em .12em}
+.frac .den{border-top:2px solid currentColor;padding:.12em .18em 0}
+#result{text-align:center;line-height:2}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
-<main>
-<section class="panel hero" id="welcome">
-<div class="island">🏝️</div>
-<h1>جزیره اسرار کسرها</h1>
-<p class="subtitle">سفری شگفت‌انگیز به دنیای کسرها</p>
-<div class="credit">
-<div>ساخته‌ی ناهید کیانی‌زاده</div>
-<div>معلم پایه چهارم دبستان راضیه</div>
-<div>شهر جولکی، شهرستان آغاجاری</div>
+<div class="wrap">
+<header>
+<h1>🏝️ جزیره اسرار کسرها</h1>
+<p>سفری شگفت‌انگیز به دنیای کسرها</p>
+<p>ساخته‌ی ناهید کیانی‌زاده</p>
+<p>معلم پایه چهارم دبستان راضیه</p>
+<p>شهر جولکی، شهرستان آغاجاری</p>
+</header>
+<section class="card" id="game">
+<div class="top"><span id="stage">🍕 سرزمین شناخت کسرها</span><span>⭐ امتیاز: <b id="score">۰</b></span></div>
+<div class="progress"><div id="bar"></div></div>
+<div class="meta"><span id="percent">۰٪</span><span id="counter">سؤال ۱ از ۲۴</span></div>
+<div id="question"></div>
+<div class="options" id="options"></div>
+<div id="feedback" aria-live="polite"></div>
+<div class="controls">
+<button class="control" id="next" disabled>سؤال بعدی ←</button>
+<button class="control secondary" id="restart">شروع دوباره</button>
 </div>
-<div class="goal">
-<strong>هدف آموزشی</strong><br>
-ایجاد تجربه‌ای جذاب، تعاملی و بازی‌محور برای یادگیری مفهوم کسر در دانش‌آموزان پایه چهارم؛ با هدف درک رابطه صورت و مخرج، نمایش کسرها با شکل، شناخت کسرهای مساوی و مقایسه کسرها. دانش‌آموزان از طریق بازی، کشف، حل مسئله و دریافت بازخورد، مفاهیم را عمیق‌تر و ماندگارتر یاد می‌گیرند.
+</section>
+<section class="card hidden" id="result">
+<h2>🎉 سفر تو به پایان رسید!</h2>
+<p id="summary"></p>
+<button class="control" onclick="restartGame()">بازی دوباره</button>
+</section>
+<footer>جزیره اسرار کسرها • یادگیری با کشف، بازی و تمرین</footer>
 </div>
-<button onclick="startGame()">شروع سفر به جزیره</button>
-</section>
-<section class="panel hidden" id="game">
-<div class="progress"><span>🍕 ایستگاه اول: پیتزای جادویی</span><span id="score">امتیاز: ۰</span></div>
-<h2>پیتزا را به قسمت‌های مساوی تقسیم کردیم!</h2>
-<div class="pizza">🍕</div>
-<p>اگر یک پیتزا را به ۴ قسمت مساوی تقسیم کنیم و ۱ قسمت آن را برداریم، چه کسری از پیتزا برداشته شده است؟</p>
-<div class="answers">
-<button onclick="answer(1)">۱/۴</button>
-<button onclick="answer(2)">۱/۳</button>
-<button onclick="answer(3)">۳/۴</button>
-<button onclick="answer(4)">۴/۱</button>
-</div>
-<div class="feedback" id="feedback" aria-live="polite">یکی از پاسخ‌ها را انتخاب کن.</div>
-<button class="secondary" onclick="backHome()">بازگشت به صفحه آغاز</button>
-</section>
-<section class="panel hidden" id="finish">
-<h2>آفرین، کاوشگر کسرها! ⭐</h2>
-<p>ایستگاه نخست را پشت سر گذاشتی. سفر در جزیره اسرار کسرها ادامه دارد.</p>
-<button onclick="backHome()">بازگشت به آغاز</button>
-</section>
-</main>
 <script>
-let points=0, answered=false;
-function startGame(){document.getElementById('welcome').classList.add('hidden');document.getElementById('game').classList.remove('hidden')}
-function answer(n){
- const f=document.getElementById('feedback');
- if(answered){f.textContent='برای تمرین دوباره، صفحه را از آغاز باز کن.';return}
- answered=true;
- if(n===1){points++;document.getElementById('score').textContent='امتیاز: ۱';f.textContent='آفرین! پاسخ درست است. صورت کسر ۱ و مخرج آن ۴ است.'}
- else{f.textContent='یک بار دیگر فکر کن: مخرج نشان می‌دهد پیتزا به چند قسمت مساوی تقسیم شده است.'}
- setTimeout(()=>{document.getElementById('game').classList.add('hidden');document.getElementById('finish').classList.remove('hidden')},1800)
+const F=(a,b)=>`<span class="frac"><span class="num">${a}</span><span class="den">${b}</span></span>`;
+const q=[
+{stage:0,t:'در کسر '+F('۳','۵')+'، عدد ۳ چه نام دارد؟',o:['صورت','مخرج','واحد','عدد صحیح'],a:0,e:'عدد بالای خط کسر، صورت نام دارد.'},
+{stage:0,t:'در کسر '+F('۲','۷')+'، عدد ۷ چه نام دارد؟',o:['صورت','مخرج','واحد','عدد مخلوط'],a:1,e:'عدد پایین خط کسر، مخرج نام دارد.'},
+{stage:0,t:'یک شکل به ۴ قسمت مساوی تقسیم شده و ۱ قسمت رنگی است. کسر قسمت رنگی کدام است؟',o:[F('۱','۴'),F('۴','۱'),F('۳','۴'),'۴'],a:0,e:'یک قسمت از چهار قسمت مساوی یعنی یک‌چهارم.'},
+{stage:0,t:'کدام کسر نشان‌دهنده یک واحد کامل است؟',o:[F('۱','۲'),F('۳','۴'),F('۴','۴'),F('۱','۴')],a:2,e:'وقتی صورت و مخرج برابر باشند، مقدار کسر یک واحد است.'},
+{stage:0,t:'کدام کسر از بقیه کوچک‌تر است؟',o:[F('۱','۲'),F('۱','۳'),F('۱','۴'),F('۱','۵')],a:3,e:'در کسرهای واحد، هرچه مخرج بزرگ‌تر باشد کسر کوچک‌تر است.'},
+{stage:0,t:'در کسر '+F('۳','۸')+' چند قسمت از کل قسمت‌های مساوی انتخاب شده است؟',o:['۳','۸','۵','۱۱'],a:0,e:'صورت کسر تعداد قسمت‌های انتخاب‌شده را نشان می‌دهد.'},
+{stage:1,t:F('۱','۲')+' با کدام کسر مساوی است؟',o:[F('۲','۴'),F('۲','۳'),F('۱','۳'),F('۳','۵')],a:0,e:'با دو برابر کردن صورت و مخرج، یک‌دوم برابر دوچهارم می‌شود.'},
+{stage:1,t:'در تساوی '+F('۲','۳')+' = '+F('?','۶')+'، جای خالی چند است؟',o:['۲','۳','۴','۵'],a:2,e:'مخرج ۳ دو برابر شده؛ صورت ۲ هم دو برابر می‌شود.'},
+{stage:1,t:'کدام کسر با '+F('۳','۴')+' مساوی است؟',o:[F('۶','۸'),F('۳','۸'),F('۴','۶'),F('۵','۸')],a:0,e:'سه‌چهارم و شش‌هشتم مقدار یکسانی دارند.'},
+{stage:1,t:'کسر '+F('۴','۸')+' را ساده کن.',o:[F('۱','۲'),F('۲','۳'),F('۳','۴'),F('۴','۲')],a:0,e:'صورت و مخرج را بر ۴ تقسیم می‌کنیم؛ پاسخ یک‌دوم است.'},
+{stage:1,t:'کسر '+F('۸','۱۲')+' را تا ساده‌ترین شکل ساده کن.',o:[F('۲','۳'),F('۳','۲'),F('۴','۶'),F('۱','۳')],a:0,e:'صورت و مخرج را بر ۴ تقسیم می‌کنیم؛ پاسخ دو‌سوم است.'},
+{stage:1,t:'کسر '+F('۶','۹')+' را ساده کن.',o:[F('۲','۳'),F('۳','۲'),F('۱','۹'),F('۶','۳')],a:0,e:'صورت و مخرج را بر ۳ تقسیم می‌کنیم؛ پاسخ دو‌سوم است.'},
+{stage:2,t:F('۲','۷')+' + '+F('۳','۷')+' برابر است با؟',o:[F('۵','۷'),F('۵','۱۴'),F('۱','۷'),F('۶','۷')],a:0,e:'در جمع کسرهای هم‌مخرج، صورت‌ها را جمع می‌کنیم.'},
+{stage:2,t:F('۵','۸')+' − '+F('۲','۸')+' برابر است با؟',o:[F('۳','۸'),F('۷','۸'),F('۳','۱۶'),F('۲','۸')],a:0,e:'۵ منهای ۲ می‌شود ۳ و مخرج ۸ ثابت می‌ماند.'},
+{stage:2,t:F('۱','۲')+' + '+F('۱','۴')+' برابر است با؟',o:[F('۳','۴'),F('۲','۶'),F('۲','۴'),F('۱','۶')],a:0,e:'یک‌دوم برابر دوچهارم است؛ دوچهارم + یک‌چهارم = سه‌چهارم.'},
+{stage:2,t:F('۳','۴')+' − '+F('۱','۲')+' برابر است با؟',o:[F('۱','۴'),F('۲','۲'),F('۲','۴'),F('۱','۲')],a:0,e:'یک‌دوم برابر دوچهارم است؛ سه‌چهارم منهای دوچهارم می‌شود یک‌چهارم.'},
+{stage:2,t:'سارا '+F('۲','۶')+' از یک کیک را خورد و دوستش '+F('۳','۶')+' را خورد. روی‌هم چه مقدار خوردند؟',o:[F('۵','۶'),F('۱','۶'),F('۵','۱۲'),F('۶','۶')],a:0,e:'دو‌ششم + سه‌ششم = پنج‌ششم.'},
+{stage:2,t:'یک نوار '+F('۵','۶')+' متر طول دارد. اگر '+F('۱','۳')+' متر آن بریده شود، چقدر باقی می‌ماند؟',o:[F('۱','۲'),F('۴','۳'),F('۲','۶'),F('۴','۶')],a:0,e:'یک‌سوم برابر دو‌ششم است؛ پنج‌ششم منهای دو‌ششم می‌شود سه‌ششم، یعنی یک‌دوم.'},
+{stage:3,t:'کدام کسر بزرگ‌تر است؟',o:[F('۲','۳'),F('۳','۴'),'برابرند','نمی‌توان گفت'],a:1,e:'دو‌سوم = هشت‌دوازدهم و سه‌چهارم = نه‌دوازدهم؛ پس سه‌چهارم بزرگ‌تر است.'},
+{stage:3,t:'کدام کسر کوچک‌تر است؟',o:[F('۳','۵'),F('۲','۵'),'برابرند','هر دو یک واحدند'],a:1,e:'وقتی مخرج‌ها برابرند، کسری که صورت کوچک‌تری دارد کوچک‌تر است.'},
+{stage:3,t:'کدام عبارت درست است؟',o:[F('۴','۶')+' = '+F('۲','۳'),F('۱','۲')+' = '+F('۲','۳'),F('۳','۵')+' = '+F('۳','۴'),F('۲','۵')+' = '+F('۳','۵')],a:0,e:'چهار‌ششم با تقسیم صورت و مخرج بر ۲ به دو‌سوم تبدیل می‌شود.'},
+{stage:3,t:'چالش پیشرفته: '+F('۱','۲')+' × '+F('۱','۳')+' برابر است با؟',o:[F('۱','۶'),F('۲','۵'),F('۲','۶'),F('۱','۵')],a:0,e:'در ضرب کسرها، صورت‌ها و مخرج‌ها در هم ضرب می‌شوند. این سؤال چالشیِ تکمیلی است.'},
+{stage:3,t:'چالش پیشرفته: '+F('۲','۵')+' × '+F('۳','۴')+' برابر است با؟',o:[F('۳','۱۰'),F('۵','۹'),F('۶','۹'),F('۲','۲۰')],a:0,e:'دو ضربدر سه می‌شود شش و پنج ضربدر چهار می‌شود بیست؛ شش‌بیستم ساده می‌شود سه‌دهم.'},
+{stage:3,t:'کدام کسر با '+F('۲','۴')+' مساوی نیست؟',o:[F('۱','۲'),F('۳','۶'),F('۴','۸'),F('۲','۳')],a:3,e:'دو‌چهارم برابر یک‌دوم، سه‌ششم و چهار‌هشتم است؛ اما دو‌سوم نیست.'}
+];
+const stages=['🍕 سرزمین شناخت کسرها','🌉 پل‌های کسرهای مساوی و ساده‌سازی','🌳 جنگل محاسبات','🏰 قلعه مقایسه و چالش'];
+let index=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+function render(){
+ const item=q[index];answered=false;
+ $('stage').textContent=stages[item.stage];
+ $('score').textContent=score.toLocaleString('fa-IR');
+ $('counter').textContent=`سؤال ${ (index+1).toLocaleString('fa-IR') } از ${q.length.toLocaleString('fa-IR')}`;
+ $('percent').textContent=Math.round(index/q.length*100).toLocaleString('fa-IR')+'٪';
+ $('bar').style.width=(index/q.length*100)+'%';
+ $('question').innerHTML=item.t;
+ $('feedback').textContent='';
+ $('options').innerHTML='';
+ item.o.forEach((op,i)=>{
+  const b=document.createElement('button');b.className='option';b.innerHTML=op;
+  b.addEventListener('click',()=>choose(i,b));$('options').appendChild(b);
+ });
+ $('next').disabled=false;$('next').textContent=index===q.length-1?'دیدن نتیجه ←':'سؤال بعدی ←';
 }
-function backHome(){document.getElementById('game').classList.add('hidden');document.getElementById('finish').classList.add('hidden');document.getElementById('welcome').classList.remove('hidden');answered=false}
+function choose(i,btn){
+ if(answered)return;answered=true;
+ const item=q[index],buttons=[...$('options').children];
+ buttons.forEach((b,j)=>{b.disabled=true;if(j===item.a)b.classList.add('correct')});
+ if(i===item.a){score++;$('feedback').textContent='آفرین! پاسخ درست است. 🌟';}
+ else{btn.classList.add('wrong');$('feedback').textContent='اشکالی ندارد؛ پاسخ درست مشخص شده است. '+item.e;}
+ if(i===item.a)$('feedback').textContent+=' '+item.e;
+ $('score').textContent=score.toLocaleString('fa-IR');$('next').disabled=false;
+}
+function next(){
+ if(index<q.length-1){index++;render();}
+ else{
+  $('game').classList.add('hidden');$('result').classList.remove('hidden');
+  $('summary').textContent=`از ${q.length} سؤال، ${score} پاسخ درست داشتی. امتیازت ${score} از ${q.length} است.`;
+ }
+}
+function restartGame(){index=0;score=0;$('result').classList.add('hidden');$('game').classList.remove('hidden');render();}
+$('next').addEventListener('click',next);$('restart').addEventListener('click',restartGame);render();
 </script>
-</body>
-</html>
+</body></html>
