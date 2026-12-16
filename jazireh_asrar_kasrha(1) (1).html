@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جزیره اسرار کسرها</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap');
+:root{--navy:#20345b;--blue:#4779b8;--gold:#f3c969;--cream:#fffaf0;--mint:#dff3e8;--ink:#24324a}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:linear-gradient(160deg,#d9efff,#fff7df 55%,#e6f5e9);color:var(--ink);min-height:100vh}
+main{width:min(920px,94%);margin:24px auto 50px}
+.panel{background:rgba(255,255,255,.94);border:1px solid #dce5ef;border-radius:26px;padding:clamp(20px,5vw,42px);box-shadow:0 12px 35px #31496a18;margin-bottom:20px}
+.hero{text-align:center;position:relative;overflow:hidden}
+.island{font-size:64px;margin:0 0 8px}
+h1{font-size:clamp(30px,6vw,48px);color:var(--navy);margin:8px 0}
+.subtitle{font-size:clamp(18px,3vw,23px);color:#52759d;margin:8px 0 24px}
+.credit{font-weight:700;line-height:2;color:#435875}
+.goal{background:#f4f8ff;border-radius:18px;padding:18px;text-align:right;line-height:2;margin:22px 0}
+button{font-family:inherit;border:0;border-radius:14px;padding:13px 24px;background:var(--blue);color:white;font-size:17px;font-weight:700;cursor:pointer}
+button:active{transform:scale(.98)}
+button.secondary{background:#e8eef8;color:var(--navy)}
+h2{color:var(--navy);margin-top:0}
+.pizza{font-size:88px;text-align:center;margin:10px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.answers button{background:#edf4ff;color:#20345b;border:2px solid #c8d9ef}
+.answers button:hover{background:#dceaff}
+.feedback{min-height:52px;padding:12px;border-radius:14px;background:#f7f8fb;line-height:1.9}
+.progress{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#59708d;font-weight:700}
+.hidden{display:none}
+@media(max-width:520px){.answers{grid-template-columns:1fr}.panel{border-radius:20px}}
+</style>
+</head>
+<body>
+<main>
+<section class="panel hero" id="welcome">
+<div class="island">🏝️</div>
+<h1>جزیره اسرار کسرها</h1>
+<p class="subtitle">سفری شگفت‌انگیز به دنیای کسرها</p>
+<div class="credit">
+<div>ساخته‌ی ناهید کیانی‌زاده</div>
+<div>معلم پایه چهارم دبستان راضیه</div>
+<div>شهر جولکی، شهرستان آغاجاری</div>
+</div>
+<div class="goal">
+<strong>هدف آموزشی</strong><br>
+ایجاد تجربه‌ای جذاب، تعاملی و بازی‌محور برای یادگیری مفهوم کسر در دانش‌آموزان پایه چهارم؛ با هدف درک رابطه صورت و مخرج، نمایش کسرها با شکل، شناخت کسرهای مساوی و مقایسه کسرها. دانش‌آموزان از طریق بازی، کشف، حل مسئله و دریافت بازخورد، مفاهیم را عمیق‌تر و ماندگارتر یاد می‌گیرند.
+</div>
+<button onclick="startGame()">شروع سفر به جزیره</button>
+</section>
+<section class="panel hidden" id="game">
+<div class="progress"><span>🍕 ایستگاه اول: پیتزای جادویی</span><span id="score">امتیاز: ۰</span></div>
+<h2>پیتزا را به قسمت‌های مساوی تقسیم کردیم!</h2>
+<div class="pizza">🍕</div>
+<p>اگر یک پیتزا را به ۴ قسمت مساوی تقسیم کنیم و ۱ قسمت آن را برداریم، چه کسری از پیتزا برداشته شده است؟</p>
+<div class="answers">
+<button onclick="answer(1)">۱/۴</button>
+<button onclick="answer(2)">۱/۳</button>
+<button onclick="answer(3)">۳/۴</button>
+<button onclick="answer(4)">۴/۱</button>
+</div>
+<div class="feedback" id="feedback" aria-live="polite">یکی از پاسخ‌ها را انتخاب کن.</div>
+<button class="secondary" onclick="backHome()">بازگشت به صفحه آغاز</button>
+</section>
+<section class="panel hidden" id="finish">
+<h2>آفرین، کاوشگر کسرها! ⭐</h2>
+<p>ایستگاه نخست را پشت سر گذاشتی. سفر در جزیره اسرار کسرها ادامه دارد.</p>
+<button onclick="backHome()">بازگشت به آغاز</button>
+</section>
+</main>
+<script>
+let points=0, answered=false;
+function startGame(){document.getElementById('welcome').classList.add('hidden');document.getElementById('game').classList.remove('hidden')}
+function answer(n){
+ const f=document.getElementById('feedback');
+ if(answered){f.textContent='برای تمرین دوباره، صفحه را از آغاز باز کن.';return}
+ answered=true;
+ if(n===1){points++;document.getElementById('score').textContent='امتیاز: ۱';f.textContent='آفرین! پاسخ درست است. صورت کسر ۱ و مخرج آن ۴ است.'}
+ else{f.textContent='یک بار دیگر فکر کن: مخرج نشان می‌دهد پیتزا به چند قسمت مساوی تقسیم شده است.'}
+ setTimeout(()=>{document.getElementById('game').classList.add('hidden');document.getElementById('finish').classList.remove('hidden')},1800)
+}
+function backHome(){document.getElementById('game').classList.add('hidden');document.getElementById('finish').classList.add('hidden');document.getElementById('welcome').classList.remove('hidden');answered=false}
+</script>
+</body>
+</html>
